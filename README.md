@@ -37,6 +37,12 @@ For a larger feature, run `/aipartner-spec`, then `/aipartner-execute`. For a sm
 run `/aipartner-execute` alone to implement directly from the settled conversation. It tracks
 progress in the session without requiring or generating specification files.
 
+New specs default to `specs/local/NNN-slug/`. The spec skill ensures `/specs/local/`
+is ignored by Git. Ask to sync or save the spec for later to use `specs/sync/NNN-slug/`,
+which you can commit. You can also ask the spec skill to move an existing local spec
+and all its files to `specs/sync/`. Execution accepts both locations and legacy feature
+folders directly under `specs/`. It writes any corrections beside the selected spec.
+
 After implementation, keep requesting changes in the conversation. No separate correction
 command is needed. You can describe observations across multiple messages. The agent
 investigates without editing, presents conclusions and suggested corrections, and asks
@@ -69,7 +75,7 @@ skills/
 Spec-based work generates:
 
 ```text
-specs/NNN-slug/
+specs/local/NNN-slug/          use specs/sync/ for specs you want to commit
 ├── plan.md                    concise plan in your language
 ├── agent-artifacts/
 │   ├── spec.md                agreed behavior, in English

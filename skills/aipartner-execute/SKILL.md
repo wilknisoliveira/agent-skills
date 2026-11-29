@@ -49,12 +49,14 @@ when useful.
 
 | Flow | When | Context |
 |---|---|---|
-| Spec-based implementation | The request targets an agreed specification | Read `specs/NNN-slug/agent-artifacts/spec.md`, `tasks.md`, and existing `fixes.md` if any |
+| Spec-based implementation | The request targets an agreed specification | Read `agent-artifacts/spec.md`, `agent-artifacts/tasks.md`, and any `fixes.md` from the resolved folder |
 | Direct implementation | The user skips spec for a small change or asks to implement the settled conversation | Use the request, session decisions, and relevant code; no `tasks.md` required |
 | Follow-up correction | The user requests changes after implementation | Use the active feature, code, and its spec and fix log if it has them |
 
-Resolve a spec folder from the request or established session context. If multiple features
-could match, ask. If an explicitly targeted spec lacks `tasks.md`, explain and offer to
+Resolve the spec folder from an exact path or feature in the request or established session
+context. Look under `specs/local/`, `specs/sync/`, and directly under `specs/` for legacy
+features. If a previously referenced path is missing, look for the same feature in the other
+locations so a promoted spec can still be used. If multiple folders could match, ask. If an explicitly targeted spec lacks `tasks.md`, explain and offer to
 regenerate it with `/aipartner-spec` or proceed directly with the user's agreement. Do not
 silently abandon an intended spec-based workflow. Direct work must not inherit an unrelated
 spec folder or create one merely to track progress.
@@ -119,7 +121,7 @@ For a feature with a spec, distinguish:
 
 Read the spec and existing `fixes.md`; the completed task checklist is not a correction
 tracker. Preserve `plan.md`, `agent-artifacts/spec.md`, and `agent-artifacts/tasks.md` as the
-implementation agreement. Create or update `specs/NNN-slug/fixes.md` using
+implementation agreement. Create or update `fixes.md` in the resolved feature folder using
 `templates/fixes-template.md`, newest entry first, one entry per request, in the user's
 language. Record the report, cause, changed files, kind, and verification. A Disagreement
 entry must identify which requirement no longer describes the behavior. Subsequent work

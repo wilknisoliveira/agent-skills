@@ -1,7 +1,7 @@
 ---
 name: "aipartner-spec"
 description: "Turn the discussion into a plan: one readable document for you, and the detailed artifacts the implementation agent needs."
-argument-hint: "Optional: which feature, or what to adjust in an existing plan"
+argument-hint: "Optional: which feature, what to adjust, or whether to sync"
 user-invocable: true
 disable-model-invocation: true
 ---
@@ -18,7 +18,7 @@ adjustment to an existing plan.
 ## What this command produces
 
 ```text
-specs/NNN-slug/
+specs/local/NNN-slug/
 ├── plan.md                      ← for the user. The only document meant to be read.
 └── agent-artifacts/
     ├── spec.md                  ← for agents. What gets built and why.
@@ -30,7 +30,8 @@ Three files. Not seven.
 ## Hard rules
 
 - **Never run a git write command.** No branch, no commit, no checkout. You create
-  directories and files under `specs/` and nothing else.
+  directories and files under `specs/`. You may also edit the root `.gitignore` to
+  protect local specs as described below.
 - **Do not implement anything.** This command writes documents. Implementation is
   `/aipartner-execute`.
 - **Do not invent.** Nothing enters these files that was not agreed in the talk or detected
@@ -71,11 +72,26 @@ Missing root standards do not block planning: use available guidance and code, a
 
 ### 2. Resolve the feature folder
 
-**New feature**: list `specs/`. Take the highest `NNN-` prefix, add one, pad to three digits.
-No `specs/` directory yet → `001`. Derive a short kebab-case slug from the agreed feature name.
+**New feature**: default to `specs/local/NNN-slug/` for immediate work. Use
+`specs/sync/NNN-slug/` when the user asks to sync or save the spec for later. Take the
+highest numeric prefix among feature folders directly under `specs/local/`, `specs/sync/`,
+and legacy `specs/`, add one, and pad to at least three digits. Start at `001` when no
+prefix exists. Derive a short kebab-case slug from the agreed feature name.
 
-**Updating an existing feature**: reuse its folder. Never create a second folder for the same
-feature.
+**Updating an existing feature**: resolve the exact path or feature from the request or
+established context across those three locations. Ask if several features could match.
+Reuse its folder by default. If the user asks to sync a local spec, move the entire folder
+to `specs/sync/`, keeping its name and all contents, including any fix log. Verify that
+the destination is available and can be tracked before moving. If it already exists,
+ask how to resolve the collision before changing either folder. Report the new path.
+
+**Check Git visibility before writing or moving**: use read-only Git commands to check
+the proposed plan, artifact, and fix-log paths. For local specs, ensure they are ignored
+and no files in the selected folder are already tracked. If needed, add `/specs/local/`
+to the root `.gitignore`, preserving other rules and avoiding duplicates, then recheck.
+For synced specs, ensure the incoming files and standard artifacts can be tracked.
+If project rules still conflict or local files are already tracked, explain the conflict
+and ask before proceeding. Never force-add or untrack files.
 
 ### 3. Write `agent-artifacts/spec.md`
 
@@ -159,8 +175,8 @@ summary.
 The user can ask for changes right after this command, or run it again later after more
 `/aipartner-talk`.
 
-Either way: update the files in the existing `specs/NNN-slug/` folder in place, and append a
+Either way: update the files in the resolved feature folder, and append a
 dated line to the **Changelog** table in `plan.md` saying what changed. Never create a new
-feature folder for a revision.
+feature folder just to revise a spec.
 
 When the change contradicts something already agreed, say so before rewriting it.
