@@ -1,7 +1,7 @@
 # Agent Skills
 
 Source repository for **aipartner** — a workflow built around a conversation, with optional
-specifications for larger features. Four skills, no scripts or installer.
+specifications for larger features. Five skills, no scripts or installer.
 
 ## Install
 
@@ -13,6 +13,7 @@ Each skill carries the templates it needs.
 |---|---|
 | `aipartner-initial` | `/aipartner-initial` — scan the project and maintain its standards |
 | `aipartner-talk` | `/aipartner-talk` — discuss a feature without implementing it |
+| `aipartner-architecture` | `/aipartner-architecture` — optionally review the technical design in chat |
 | `aipartner-spec` | `/aipartner-spec` — turn the discussion into a plan and agent artifacts |
 | `aipartner-execute` | `/aipartner-execute` — implement from a spec or directly from the conversation |
 
@@ -32,6 +33,10 @@ not added to generated project guidance. Supporting files are verified on every 
 
 Use `/aipartner-talk` to discuss an idea. It loads all skills you request before analyzing
 the topic. Decisions stay in session context; it writes no notes or memory files.
+
+Once the business scope is defined, you can invoke `/aipartner-architecture` to explore how
+the feature fits the project before writing a spec. The architecture proposal stays in chat,
+where you can keep discussing open questions. The review is optional.
 
 For a larger feature, run `/aipartner-spec`, then `/aipartner-execute`. For a small change,
 run `/aipartner-execute` alone to implement directly from the settled conversation. It tracks
@@ -68,6 +73,7 @@ or changing the project version.
 skills/
 ├── aipartner-initial/    SKILL.md + templates/project-guidelines-template.md
 ├── aipartner-talk/       SKILL.md
+├── aipartner-architecture/ SKILL.md
 ├── aipartner-spec/       SKILL.md + templates/ (plan, spec, tasks)
 └── aipartner-execute/    SKILL.md + templates/fixes-template.md
 ```

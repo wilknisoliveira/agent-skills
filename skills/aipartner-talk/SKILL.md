@@ -72,6 +72,8 @@ information changes your view. Do not agree automatically or invent requirements
 Summarize the agreed design and any remaining uncertainty in a few lines. If material
 questions remain, continue discussing them. Otherwise explain these paths:
 
+- `/aipartner-architecture`: optional technical review in the same chat when the business
+  scope is defined and the feature would benefit from architecture discussion before spec.
 - `/aipartner-spec` then `/aipartner-execute`: recommended for larger features or work across
   sessions, because the specification and tasks preserve the agreement.
 - `/aipartner-execute` alone: for a small change, it implements directly from this conversation
