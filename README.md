@@ -32,7 +32,10 @@ in `.gitignore`, preserving existing content and avoiding duplicate ignore entri
 not added to generated project guidance. Supporting files are verified on every run.
 
 Use `/aipartner-talk` to discuss an idea. It loads all skills you request before analyzing
-the topic. Decisions stay in session context; it writes no notes or memory files.
+the topic. Discussions are read-only by default. You can request or accept a visual prototype
+or explicitly request a Git operation.
+UI mockups live under the feature's `prototypes/` directory. Use the same feature folder
+and selected mockup when requesting a spec. Production changes still require execution.
 
 Once the business scope is defined, you can invoke `/aipartner-architecture` to explore how
 the feature fits the project before writing a spec. The architecture proposal stays in chat,
@@ -62,7 +65,7 @@ agreement at implementation time. For direct work without a spec, fix decisions 
 session context and no fix log is created.
 
 Execution and corrections update every affected project guideline, including README,
-architecture documents, and root instruction files. All commands leave git writes to you.
+architecture documents, and root instruction files. Only /aipartner-talk permits Git writes on explicit request.
 After every implementation or correction, the final response includes a proposed commit
 message following Conventional Commits and its SemVer meaning, without running the commit
 or changing the project version.

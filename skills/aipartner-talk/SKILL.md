@@ -1,6 +1,6 @@
 ---
 name: "aipartner-talk"
-description: "Think through a feature or a doubt with the user. Discussion only — nothing gets implemented here."
+description: "Think through a feature or a doubt with the user and optionally sketch UI prototypes without changing production code."
 argument-hint: "The idea, doubt or feature you want to discuss, and skills to use"
 user-invocable: true
 disable-model-invocation: true
@@ -40,13 +40,16 @@ on an override. Respect existing architecture and documentation conventions.
 
 ## Discussion boundaries
 
-- **Implement nothing.** Do not edit project files, create source files, or run mutation
-  commands. Read-only code exploration is encouraged.
+- **Keep discussion read-only** by default. Allow requested visual prototypes and explicitly
+  requested Git operations as described below. Read-only exploration is encouraged.
 - **Keep decisions in session context.** Do not write talk notes, memory files, or a running
   decision log. `/aipartner-spec` is the optional way to persist a settled design.
 - **Do not treat design agreement as implementation authorization.** If asked to implement,
   explain the two command paths below and let the user choose.
-- **Never run git write commands.**
+- **Git writes require an explicit user request.** Read-only Git inspection is allowed.
+  Limit changes to the requested operation and targets. For example, a request to create
+  a worktree does not authorize a commit or push. A design or prototype approval grants
+  no Git permissions. Preserve unrelated work.
 - **No implementation plan unless asked.** Plan mode alone is not a request for one. If asked,
   use the harness's plan tooling when available, or explain the plan in chat. Stay within
   the discussion-only boundary.
@@ -67,6 +70,45 @@ When an assumption is reasonable, state it and proceed with the discussion.
 Push back on costly choices with reasons and suggest alternatives. Acknowledge when new
 information changes your view. Do not agree automatically or invent requirements.
 
+## Optional visual prototypes
+
+For UI discussions, offer a prototype when seeing alternatives would help. Only create
+prototype files when the user requests or accepts a prototype.
+
+- Reuse the feature folder when clear. For a new feature, follow the project's local
+  spec convention, or use `specs/local/NNN-slug/` by default. Choose the next numeric
+  prefix across local, sync and legacy spec folders and a short kebab-case name.
+  Resolve ambiguous matches with the user. Give the same folder path to the user for
+  later use with `/aipartner-spec`, even when it contains only prototypes.
+- Keep prototype artifacts inside that folder's `prototypes/` directory.
+  Preserve existing work. Use standalone HTML, CSS, local assets and optional screenshots.
+  Use minimal local JavaScript only for simulated interactions. No package installs,
+  live services, production edits, spec edits, or decision logs. The Git rule above still applies.
+- Follow the project's visual references, typography and tokens. Use realistic sample
+  content. When exploring alternatives, compare two or three distinct compositions
+  with equivalent content unless the user asks for a single direction.
+- Preview at phone and desktop widths when possible. Share paths, trade-offs and
+  any unverified behavior. Refine the user's choice. Identify the selected files and
+  screenshots in chat for the spec handoff. Only the user can approve a reference.
+  Prototype approval does not authorize production work.
+
+Example layout for two alternatives. Keep paths relative so each page opens on its own.
+Create only what you use. For one design, `prototypes/index.html` is enough.
+
+```text
+specs/local/003-character-creation/prototypes/
+├── option-a/
+│   ├── index.html
+│   └── styles.css
+├── option-b/
+│   ├── index.html
+│   └── styles.css
+├── assets/
+└── screenshots/
+    ├── option-a-mobile.png
+    └── option-a-desktop.png
+```
+
 ## Close a settled discussion
 
 Summarize the agreed design and any remaining uncertainty in a few lines. If material
@@ -80,5 +122,5 @@ questions remain, continue discussing them. Otherwise explain these paths:
   and tracks progress in the session without requiring spec artifacts.
 
 The user selects direct work by invoking `/aipartner-execute`; they do not need an additional
-verbal implementation request. Do not implement inside `/aipartner-talk`. Mention once, when
+verbal implementation request. Keep production work outside `/aipartner-talk`. Mention once, when
 relevant, that discussion decisions remain only in session context until specified.
