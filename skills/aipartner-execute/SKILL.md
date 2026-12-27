@@ -56,10 +56,23 @@ when useful.
 Resolve the spec folder from an exact path or feature in the request or established session
 context. Look under `specs/local/`, `specs/sync/`, and directly under `specs/` for legacy
 features. If a previously referenced path is missing, look for the same feature in the other
-locations so a promoted spec can still be used. If multiple folders could match, ask. If an explicitly targeted spec lacks `tasks.md`, explain and offer to
+locations so a promoted spec can still be used. When resolving by feature, skip prototype-only folders if a matching spec exists.
+If several specs could match, ask. If an explicitly targeted spec lacks `tasks.md`, explain and offer to
 regenerate it with `/aipartner-spec` or proceed directly with the user's agreement. Do not
 silently abandon an intended spec-based workflow. Direct work must not inherit an unrelated
 spec folder or create one merely to track progress.
+
+## Approved visual references
+
+For UI work with an approved reference, resolve links relative to the document containing
+them. Inspect the chosen preview and captures before coding. Follow the project's stack
+and use aipartner-design when available. Preserve the approved composition, interactions
+and responsive intent. If the preview is unavailable, check the captures and written
+criteria and flag gaps that materially affect implementation.
+
+Use the visual critique guide in aipartner-design when available for comparison.
+Treat inspiration boards as context. The approved preview and agreed criteria govern
+fidelity. Report evidence, user impact and retest results for material discrepancies.
 
 ## 2. Implement
 
@@ -148,6 +161,11 @@ Historical feature specs and plans are distinct from current project guidelines:
 corrections update the latter and record spec disagreements in `fixes.md`.
 
 ## 5. Validate and report
+
+For an approved visual reference, compare the rendered result with the selected version
+using equivalent data at phone and desktop widths. Check interaction states and keyboard
+behavior. Refine discrepancies within scope, record remaining deviations and provide
+captures when available. Identify any comparison that could not be performed.
 
 Run quality gates required by the project for the change, plus applicable task validation and
 focused correction checks. Report passes, failures, and skipped gates with reasons. Mark

@@ -1,7 +1,7 @@
 # Agent Skills
 
 Source repository for **aipartner** — a workflow built around a conversation, with optional
-specifications for larger features. Five skills, no scripts or installer.
+specifications for larger features. Six skills, no scripts or installer.
 
 ## Install
 
@@ -11,6 +11,7 @@ Each skill carries the templates it needs.
 
 | Skill | Command |
 |---|---|
+| `aipartner-design` | Design and review interfaces using the current project conventions |
 | `aipartner-initial` | `/aipartner-initial` — scan the project and maintain its standards |
 | `aipartner-talk` | `/aipartner-talk` — discuss a feature without implementing it |
 | `aipartner-architecture` | `/aipartner-architecture` — optionally review the technical design in chat |
@@ -48,7 +49,8 @@ progress in the session without requiring or generating specification files.
 New specs default to `specs/local/NNN-slug/`. The spec skill ensures `/specs/local/`
 is ignored by Git. Ask to sync or save the spec for later to use `specs/sync/NNN-slug/`,
 which you can commit. You can also ask the spec skill to move an existing local spec
-and all its files to `specs/sync/`. Execution accepts both locations and legacy feature
+to `specs/sync/`. Prototype drafts stay local. Only the approved preview, selected
+captures and dependencies accompany the spec. Execution accepts both locations and legacy feature
 folders directly under `specs/`. It writes any corrections beside the selected spec.
 
 After implementation, keep requesting changes in the conversation. No separate correction
@@ -74,6 +76,7 @@ or changing the project version.
 
 ```text
 skills/
+├── aipartner-design/     SKILL.md
 ├── aipartner-initial/    SKILL.md + templates/project-guidelines-template.md
 ├── aipartner-talk/       SKILL.md
 ├── aipartner-architecture/ SKILL.md

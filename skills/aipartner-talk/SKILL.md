@@ -72,10 +72,12 @@ information changes your view. Do not agree automatically or invent requirements
 
 ## Optional visual prototypes
 
-For UI discussions, offer a prototype when seeing alternatives would help. Only create
+For UI discussions, use aipartner-design when available. Offer a prototype when seeing alternatives would help. Only create
 prototype files when the user requests or accepts a prototype.
 
-- Reuse the feature folder when clear. For a new feature, follow the project's local
+- For a synced feature, keep new drafts under the matching local feature ID.
+  When both exist, identify the synced spec and the local draft separately.
+- Reuse the local feature folder when clear. For a new feature, follow the project's local
   spec convention, or use `specs/local/NNN-slug/` by default. Choose the next numeric
   prefix across local, sync and legacy spec folders and a short kebab-case name.
   Resolve ambiguous matches with the user. Give the same folder path to the user for
@@ -91,6 +93,12 @@ prototype files when the user requests or accepts a prototype.
   any unverified behavior. Refine the user's choice. Identify the selected files and
   screenshots in chat for the spec handoff. Only the user can approve a reference.
   Prototype approval does not authorize production work.
+
+For an open visual direction, use the research guide in aipartner-design when available.
+Research may stay in chat. A requested or accepted comparison board follows the same
+file permissions as a prototype. Place it under prototypes/research/index.html with
+relative assets and source links. Compare specific decisions and trade-offs. Carry
+settled choices forward. Board approval selects inspiration only.
 
 Example layout for two alternatives. Keep paths relative so each page opens on its own.
 Create only what you use. For one design, `prototypes/index.html` is enough.

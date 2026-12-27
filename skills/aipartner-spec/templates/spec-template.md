@@ -80,6 +80,11 @@
 
 - **[Entity]**: [what it represents, its attributes and relationships — no storage details]
 
+## Approved visual reference *(omit unless approved)*
+
+- [Relative link to the chosen preview and any selected captures]
+- [Content, viewport sizes, visual hierarchy, responsive behavior and allowed adaptations]
+
 ## Success Criteria *(mandatory)*
 
 <!--

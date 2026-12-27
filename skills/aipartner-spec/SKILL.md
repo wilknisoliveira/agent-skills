@@ -79,9 +79,11 @@ and legacy `specs/`, add one, and pad to at least three digits. Start at `001` w
 prefix exists. Derive a short kebab-case slug from the agreed feature name.
 
 **Updating an existing feature**: resolve the exact path or feature from the request or
-established context across those three locations. Ask if several features could match.
-Reuse its folder by default. If the user asks to sync a local spec, move the entire folder
-to `specs/sync/`, keeping its name and all contents, including any fix log. Verify that
+established context across those three locations. Prefer a matching spec over a draft-only folder when resolving by name.
+Ask if several specs could match.
+Reuse its folder by default. If the user asks to sync a local spec, move the feature to
+`specs/sync/`, retaining its name, documents, fix log and other contents. Apply the
+prototype exception below. Verify that
 the destination is available and can be tracked before moving. If it already exists,
 ask how to resolve the collision before changing either folder. Report the new path.
 
@@ -92,6 +94,29 @@ to the root `.gitignore`, preserving other rules and avoiding duplicates, then r
 For synced specs, ensure the incoming files and standard artifacts can be tracked.
 If project rules still conflict or local files are already tracked, explain the conflict
 and ask before proceeding. Never force-add or untrack files.
+
+**Visual reference handoff** (only for features with prototypes)
+
+- Reuse a prototype-only feature folder for the first spec. When both locations exist,
+  prefer the established spec over local drafts of the same feature. Respect explicit paths.
+- When revising a synced spec, copy a newly approved local preview into a fresh subfolder
+  under the synced prototypes/ tree using the same checks. Preserve prior versions.
+- Use only the user's chosen version. If selection matters and is unclear, ask. Record
+  relative links from agent-artifacts/spec.md, essential visual decisions, responsive
+  behavior and accepted differences. Include a comparison task and link the preview in plan.md.
+- On sync, keep the original prototypes/ tree local. Copy only the approved entry point,
+  selected captures and required assets, including nested CSS imports, fonts, images and
+  scripts. Preserve relative paths. Exclude discarded options and unused shared assets.
+  Check that dependencies resolve inside the shared feature without local files. Flag
+  missing, external or restricted resources before sharing them. If nothing was approved,
+  keep all prototypes local.
+- Keep research boards and discarded sources local. Record relevant decisions and required
+  attribution in the spec. Ensure the selected preview uses its own permitted assets
+  independently of the research board.
+
+- Verify a staged copy in an ignored local folder before moving documents. Check Git
+  visibility at the destination. Preserve the originals until the synced version opens
+  independently. On retry inspect partial output and protect existing edits.
 
 ### 3. Write `agent-artifacts/spec.md`
 
